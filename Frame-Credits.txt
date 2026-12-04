@@ -1,0 +1,4 @@
+Versilian Studios LLC, Versilian Community Sample Library (CC0 1.0)
+https://github.com/sgossner/VCSL
+Membranophones/Struck Membranophones/Frame Drum/HDrumL_{Hit,HitMuted}_v2_rr{1,2}_Sum.wav
+Mono, trimmed and level-matched.

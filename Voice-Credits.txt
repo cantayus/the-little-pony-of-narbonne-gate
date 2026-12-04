@@ -1,0 +1,16 @@
+The Little Pony of Narbonne Gate
+Title screen voices
+
+Edited excerpts of these Freesound recordings are embedded in humanVoices.js.
+
+Child Giggle.MP3, FunWithSound
+https://freesound.org/people/FunWithSound/sounds/367493/
+
+female giggles - laughter, mvVoiceActing
+https://freesound.org/people/mvVoiceActing/sounds/855464/
+
+Voices - male laughter - mild chuckles.wav, jodybruchon
+https://freesound.org/people/jodybruchon/sounds/459455/
+
+All three sources are offered under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/

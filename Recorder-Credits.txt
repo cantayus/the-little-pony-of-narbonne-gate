@@ -1,0 +1,23 @@
+Baroque alto recorder
+
+Recorded instrument samples from the Versilian Community Sample Library (VCSL)
+by Versilian Studios LLC, released under CC0 1.0 Universal.
+
+https://versilian-studios.com/vcsl/
+https://github.com/sgossner/VCSL/tree/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Nine sustained notes from the Main microphone recordings were trimmed,
+converted to mono, filtered, resampled and normalized for this game.
+The pitch offsets in recorder.js are measured in cents relative to
+equal temperament with A4 at 440 Hz.
+
+AltRecorder_Sus_F3_rr1_Main.wav
+AltRecorder_Sus_G#3_rr1_Main.wav
+AltRecorder_Sus_A#3_rr1_Main.wav
+AltRecorder_Sus_C4_rr1_Main.wav
+AltRecorder_Sus_D4_rr1_Main.wav
+AltRecorder_Sus_E4_rr1_Main.wav
+AltRecorder_Sus_F#4_rr1_Main.wav
+AltRecorder_Sus_G#4_rr1_Main.wav
+AltRecorder_Sus_C5_rr1_Main.wav

@@ -1,0 +1,28 @@
+FOLK HARP
+
+Versilian Community Sample Library (VCSL)
+Versilian Studios LLC
+https://github.com/sgossner/VCSL
+Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Original wave files
+https://github.com/sgossner/VCSL/tree/master/Chordophones/Composite%20Chordophones/Folk%20Harp
+
+MIDI pitch    Source file
+44            EWHarp_Normal_G#1_v2_RR1.wav
+48            EWHarp_Normal_C2_v2_RR1.wav
+50            EWHarp_Normal_D2_v2_RR1.wav
+54            EWHarp_Normal_F#2_v2_RR1.wav
+58            EWHarp_Normal_A#2_v2_RR1.wav
+60            EWHarp_Normal_C3_v2_RR1.wav
+64            EWHarp_Normal_E3_v2_RR1.wav
+68            EWHarp_Normal_G#3_v2_RR1.wav
+70            EWHarp_Normal_A#3_v2_RR1.wav
+72            EWHarp_Normal_C4_v2_RR1.wav
+76            EWHarp_Normal_E4_v2_RR1.wav
+
+The embedded notes use one channel from each original recording to
+avoid phase cancellation on mono speakers. Each clip has a low cut
+at 48 Hz, normalized attack volume and a smooth fade. Pitch offsets
+were measured from the first five harmonics for tuning at playback.

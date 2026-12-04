@@ -1,0 +1,19 @@
+Oud
+
+The plucked oud notes in oud.js are recordings by hammondman,
+published on Freesound under CC0 1.0 Universal.
+
+g2.wav   https://freesound.org/people/hammondman/sounds/172682/
+a2.wav   https://freesound.org/people/hammondman/sounds/172683/
+c3.wav   https://freesound.org/people/hammondman/sounds/172684/
+
+CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The Ogg copies used here come from the public/audio/music/samples
+directory of the Ombres project.
+https://github.com/briossant/ombres/blob/403840d83740eee4e264e7a1cc04390b8d346787/docs/CREDITS-sources.md
+
+For the game, the notes were decoded as 44.1 kHz mono PCM,
+lightly equalized, faded and matched in volume. Pitch offsets
+were estimated from the first eight harmonics against A440.
