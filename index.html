@@ -7157,7 +7157,7 @@ let screenName='title',idx=0,modal='',entry=clock(),greetingTimes=[],bellAt=[],b
 // Opening on the first title screen of a visit: the courtyard fades up, the logo
 // builds, the pony trots in and bows, then the menu rises. Any key or tap skips it.
 // It never plays with Reduced motion (the game's setting or the system's).
-const intro={phase:'wait',start:0,greeted:false,loaded:clock()},INTRO_END=5.2;
+const intro={phase:'wait',start:0,greeted:false,goosed:false,loaded:clock()},INTRO_END=5.2;
 function introTime(now){return intro.phase==='play'?now-intro.start:null}
 function introClass(){return intro.phase==='wait'?' intro-wait':intro.phase==='play'?' intro-play':''}
 function setIntro(p){intro.phase=p;document.body.classList.remove('intro-wait','intro-play');if(p!=='done')document.body.classList.add('intro-'+p)}
@@ -14186,18 +14186,41 @@ function pond(time,now){
  const e=now-entry,z=data.reduce?1:smooth(e/1.5);
  let dx=(1-z)*size*.66,spd=data.reduce?0:sin(Math.PI*clamp(e/1.5,0,1))*.31,phase=z*5.2,lift=.13;
  const ie=screenName==='title'?introTime(now):null;
+ let lean=0,leap,racing=false,dust=null,hop=0,afterPony=null;
  if(ie!==null){
-  // Enter at 2.0 s from beyond the right edge; ease out over 1.75 s onto the mark.
-  const k=clamp((ie-2)/1.75,0,1),run=W-px+size*1.05,u=1-(1-k)**3;
-  dx=(1-u)*run;spd=k<1?.18+.5*(1-k)**1.4:0;phase=u*run/size*5.6;lift=.035;
-  if(k>=1&&!intro.greeted){intro.greeted=true;greeting(.08)}
+  // A cheeky entrance: gallop in from beyond the right edge, skid past the mark
+  // (startling the goose), hop back onto the mark, then bow and ring the bell.
+  const tIn=1.85,tSkid=2.7,tStop=3.06,tHop=3.16,tLand=3.56;
+  const run=W-px+size*1.1,v0=run/(tSkid-tIn),skid=v0*(tStop-tSkid)/2;
+  lift=.02;
+  if(ie<tIn){dx=run;spd=0}
+  else if(ie<tSkid){const k=(ie-tIn)/(tSkid-tIn);dx=run*(1-k);spd=1;racing=true}
+  else if(ie<tStop){const k=(ie-tSkid)/(tStop-tSkid);dx=-skid*(1-(1-k)**2);spd=.95*(1-k);racing=k<.45;lean=.3*smooth(k/.55);dust=k}
+  else if(ie<tHop){dx=-skid;spd=0;lean=.3*(1-smooth((ie-tStop)/(tHop-tStop)))}
+  else if(ie<tLand){const k=(ie-tHop)/(tLand-tHop);dx=-skid*(1-smooth(k));leap=k;spd=0;hop=sin(Math.PI*k)*size*.2}
+  else{dx=0;spd=0}
+  phase=(run-Math.max(dx,-skid))/size*4.4;
+  if(ie>=2.86&&!intro.goosed){intro.goosed=true;const goose=fairTargets.find(h=>h.kind==='goose');if(goose)greetFair(goose.px,goose.py,false)}
+  if(ie>=tLand+.04&&!intro.greeted){intro.greeted=true;greeting(.05)}
+  // Kicked-up dust while skidding, and a small puff on landing.
+  const puff=(x0,y0,u,n,spread)=>{for(let i=0;i<n;i++){const a=i/n,j=((i*37)%10)/10,r=size*(.035+.09*u)*(.75+.5*j);
+   g.globalAlpha=Math.max(0,(1-u))*.55*(1-a*.35);circle(x0+size*spread*(a+.15)+u*size*.26*a,y0-size*(.02+.13*u*(.4+j)),r*1.35,'#c9ac7c')}g.globalAlpha=1};
+  // Dust sits at the hind hooves and is drawn after the pony, so it reads as kicked up.
+  afterPony=()=>{
+   if(dust!==null)puff(px+dx+size*.22,py-dx*lift,Math.min(1,dust*1.1),9,.7);
+   if(ie>=tStop&&ie<tStop+.55)puff(px-skid+size*.22,py+skid*lift,(ie-tStop)/.55,7,.75);
+   if(ie>=tLand&&ie<tLand+.45){puff(px+size*.12,py,(ie-tLand)/.45,5,.4);puff(px-size*.5,py,(ie-tLand)/.45,4,-.3)}
+  };
  }
  let bow=Math.max(0,...greetingTimes.map(at=>now>=at&&now-at<.65?sin((now-at)*Math.PI/.65)*.31:0));
  const cx=px+dx,cy=py-dx*lift;
  fairHit('pony',cx,cy-size*.44,size*.49,size*.37);
  fairHit('pony',cx-size*.32,cy-size*.70,size*.25,size*.32);
  for(const side of [-1,1])fairHit('pony',cx+side*.22*size,cy-size*.17,size*.105,size*.18)
- mount(px+dx,py-dx*lift,size,time,{dir:-1,phase,speed:spd,joy:(screenName==='title'?.36:.18)+.35*bow,bow:data.reduce?0:bow});
+ if(lean){const hx=cx+size*.28;g.save();g.translate(hx,cy);g.rotate(lean);g.translate(-hx,-cy)}
+ mount(px+dx,py-dx*lift-hop,size,time,{dir:-1,phase,speed:spd,racing,leap,joy:(screenName==='title'?.36:.18)+.35*bow,bow:data.reduce?0:bow});
+ if(lean)g.restore();
+ if(afterPony)afterPony();
  ringGreeting(px-size*.25,py-size*.46,now,size*.34);
  // A few swallows coast on the valley thermals.
  if(!river())for(let i=0;i<4;i++){
